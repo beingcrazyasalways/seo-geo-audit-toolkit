@@ -155,6 +155,22 @@ function parsePastedInput(raw) {
   const metaAuthor = doc.querySelector('meta[name="author" i]');
   page.author = metaAuthor ? norm(metaAuthor.getAttribute("content") || "") : "";
   page.headings = $$("h1,h2,h3,h4,h5,h6", doc).map((h) => ({ level: Number(h.tagName.slice(1)), text: norm(h.textContent) })).filter((h) => h.text);
+  /* Extract JSON-LD BEFORE stripping script elements below — removing scripts
+     first would delete the very schema blocks this audit needs to detect. */
+  const ldScripts = $$("script", doc).filter((s) => (s.getAttribute("type") || "").trim().toLowerCase() === "application/ld+json");
+  const ldBlocks = ldScripts.map((s) => s.textContent || "").join("\n");
+  const ldTypes = new Set();
+  const collectTypes = (node) => {
+    if (!node || typeof node !== "object") return;
+    if (Array.isArray(node)) { node.forEach(collectTypes); return; }
+    const t = node["@type"];
+    if (typeof t === "string") ldTypes.add(t.toLowerCase());
+    else if (Array.isArray(t)) t.forEach((x) => { if (typeof x === "string") ldTypes.add(x.toLowerCase()); });
+    Object.values(node).forEach(collectTypes);
+  };
+  ldScripts.forEach((s) => { try { collectTypes(JSON.parse(s.textContent || "")); } catch (e) { /* malformed JSON-LD: regex fallback below still applies */ } });
+  page.hasFAQSchema = ldTypes.has("faqpage") || /"@type"\s*:\s*"FAQPage"/i.test(ldBlocks);
+  page.hasArticleSchema = ldTypes.has("article") || ldTypes.has("blogposting") || ldTypes.has("newsarticle") || /"@type"\s*:\s*"(Article|BlogPosting|NewsArticle)"/i.test(ldBlocks);
   $$("script,style,noscript,svg", doc).forEach((el) => el.remove());
   const body = doc.body || doc.documentElement;
   page.bodyText = norm(body ? body.textContent : "");
@@ -175,9 +191,6 @@ function parsePastedInput(raw) {
   page.lists = $$("ul,ol", doc).length;
   page.tables = $$("table", doc).length;
   ["header", "main", "article", "section", "nav", "footer", "aside"].forEach((tag) => { page.semantic[tag] = !!doc.querySelector(tag); });
-  const ldBlocks = $$('script[type="application/ld+json"]', doc).map((s) => s.textContent || "").join("\n");
-  page.hasFAQSchema = /"@type"\s*:\s*"FAQPage"/i.test(ldBlocks);
-  page.hasArticleSchema = /"@type"\s*:\s*"(Article|BlogPosting|NewsArticle)"/i.test(ldBlocks);
   if (!page.author) {
     const m = page.bodyText.match(/\bby\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,2})\b/);
     if (m) page.author = m[1];
