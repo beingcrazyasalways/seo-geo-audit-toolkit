@@ -1,10 +1,29 @@
-# SEO + GEO Audit Toolkit
+# The Inspector's Ledger — SEO + GEO Audit Toolkit (Workshop No. 2)
 
-A free, in-browser audit tool that scores a web page for **classic SEO** *and* **GEO (generative engine optimisation)** — how ready the page is to be quoted and cited by AI answer engines like ChatGPT, Perplexity, Gemini and Google AI Overviews.
+**Part of [The Builder's Atlas](https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects)** — Suryansh Thakur's playable portfolio. Workshop No. 2 of 8.
+
+A free, in-browser audit tool that scores a web page for **classic SEO** *and* **GEO (generative engine optimisation)** — how ready the page is to be quoted and cited by AI answer engines like ChatGPT, Perplexity, Gemini and Google AI Overviews. In the Atlas it is **The Inspector's Ledger**: an audit lab report on hairline graph paper, with gauge score rings and checklist ticks.
 
 Everything runs locally in your browser. No sign-up, no uploads, no fake data: every score is computed in JavaScript from the content you provide.
 
-> **Honest framing:** this is an educational / portfolio tool. Scores are transparent heuristics that guide improvements — they do not guarantee rankings or AI citations. Verify important decisions in Google Search Console.
+> **Honest framing:** this is an educational / portfolio tool. Scores are transparent heuristics (simulated guidance) that guide improvements — they do not guarantee rankings or AI citations. Verify important decisions in Google Search Console.
+
+## Workshop identity & palette
+
+- **Workshop:** No. 2 — The Inspector's Ledger · SEO + GEO Audit Toolkit
+- **Fonts:** Space Grotesk (display/body) + IBM Plex Mono (ledger labels, gauges, counts), via Google Fonts
+- **Motif:** graph-paper hairline grid, score rings as gauges with dashed bezels, ledger stamp, ✓ checklist ticks, dashed route divider
+- **Dual theme:** dark "Midnight Atlas" (default) and light "Daylight Atlas", toggled with the **◐ Theme** button in the Atlas strip; your choice persists in `localStorage` (`atlas-theme`)
+
+| Token | Midnight (dark) | Daylight (light) |
+|---|---|---|
+| Background | `#0B0C0E` | `#FAF8F3` |
+| Panel | `#141619` | `#FFFFFF` |
+| Raised | `#1C1F23` | `#F1EEE6` |
+| Hairline | `#2A2E33` | `#E2DED3` |
+| Text | `#EDE9E1` | `#17181A` |
+| Muted | `#9BA1A8` | `#5C6268` |
+| Accent (Glacier Teal) | `#6FB7A5` | `#2E7D6B` |
 
 ## What it does
 
@@ -12,7 +31,7 @@ Paste a page's HTML (or enter its fields manually, or load the built-in sample) 
 
 - **Three scores** — Overall, SEO, and GEO — shown as animated score rings with a plain-language verdict
 - **21 itemised checks**, each rated Pass / Needs work / Fail / Info, with the measured evidence and a specific fix
-- A **“Fix these first”** priority list (fails first, heaviest-weighted first)
+- A **"Fix these first"** priority list (fails first, heaviest-weighted first)
 - A **keyword-density bar** (healthy zone 0.5–2.5%) and a **Flesch readability gauge**
 - A page-stats strip (words, title/meta lengths, headings, alt coverage, links, schema…)
 - **Exportable reports** — download as Markdown (`.md`) or plain text (`.txt`), or copy a one-line summary
@@ -65,7 +84,7 @@ This toolkit audits both layers side by side, so a page can win the click *and* 
 | Author & date signals | Byline + publish/update date |
 | Citation-worthy statistics | %, prices, counts, dates worth quoting |
 | Semantic landmarks | `header`, `main`, `article`, `section`… |
-| Plain-language definitions | “X is a …” sentences for “what is” answers |
+| Plain-language definitions | "X is a …" sentences for "what is" answers |
 | Summary / key takeaways | TL;DR-style block presence |
 
 ### Scoring
@@ -74,9 +93,9 @@ Each check returns a 0–100 score and a weight; category scores are weighted av
 ## Tech used
 
 - **Vanilla HTML5, CSS3, JavaScript (ES6+)** — no frameworks, no build step
-- `DOMParser` for HTML analysis, Blob + `URL.createObjectURL` for report downloads, Clipboard API for copy-summary
-- Google Fonts (Inter, Sora, JetBrains Mono) via CDN — the only external request
-- SVG score rings, CSS custom properties, responsive grid, `prefers-reduced-motion` support, ARIA-labelled tabs/meters, full keyboard navigation
+- `DOMParser` for HTML analysis, Blob + `URL.createObjectURL` for report downloads, Clipboard API for copy-summary. All user-derived strings are escaped (`esc`) before DOM insertion
+- Google Fonts (Space Grotesk, IBM Plex Mono) via CDN — the only external requests; a strict Content-Security-Policy meta tag allows only this origin, Google Fonts, and HTTPS connections for the optional Fetch-URL mode
+- SVG score rings, CSS custom properties for dual theming, responsive grid, `prefers-reduced-motion` support, ARIA-labelled tabs/meters, full keyboard navigation, 44px+ touch targets
 
 ## How to run
 
@@ -92,18 +111,9 @@ python3 -m http.server 8000
 
 **Option 3 — GitHub Pages:** push this folder to a repository, enable *Settings → Pages → Deploy from branch*, and the tool is live at `https://<username>.github.io/<repo>/`.
 
-## Screenshots
-
-<!-- TODO: add screenshots before publishing -->
-| Audit input | Results dashboard |
-|---|---|
-| _Screenshot placeholder — input panel with sample loaded_ | _Screenshot placeholder — score rings, meters and findings_ |
-
-Suggested captures: (1) hero + input panel, (2) sample audit results with priority fixes, (3) exported Markdown report, (4) mobile view.
-
 ## Limitations
 
-- **CORS:** browsers block most cross-origin fetches, so “Fetch URL” only succeeds for sites that send permissive CORS headers. The reliable path is *view-source → copy → paste HTML*. This is a browser security feature, not a bug, and the tool deliberately does not route URLs through third-party proxies.
+- **CORS:** browsers block most cross-origin fetches, so "Fetch URL" only succeeds for sites that send permissive CORS headers. The reliable path is *view-source → copy → paste HTML*. This is a browser security feature, not a bug, and the tool deliberately does not route URLs through third-party proxies.
 - **Heuristics, not ground truth:** thresholds (e.g. title 50–60 chars, density 0.5–2.5%) are widely used guidelines, not ranking factors with fixed values. Flesch syllable counting is an approximation. Schema detection reads JSON-LD in the pasted HTML; JavaScript-rendered schema added at runtime will not appear in view-source.
 - **Single page only:** no crawling, no Core Web Vitals, no backlink or SERP data. Pair with Search Console / PageSpeed Insights for the full picture.
 - **GEO is evolving:** AI engines do not publish their citation criteria; these checks encode current best practice, not guarantees.
@@ -114,7 +124,7 @@ Suggested captures: (1) hero + input panel, (2) sample audit results with priori
 - Live fetch via an optional user-supplied CORS proxy or a tiny serverless function
 - Core Web Vitals + render-blocking checks via PageSpeed Insights API
 - Keyword cannibalisation and internal-link graph views
-- “Rewrite suggestions” — auto-draft an answer-first intro or FAQ block from the page content
+- "Rewrite suggestions" — auto-draft an answer-first intro or FAQ block from the page content
 - Save/compare audit history in `localStorage` with score-over-time charts
 - Export to PDF and shareable report links
 
@@ -122,12 +132,13 @@ Suggested captures: (1) hero + input panel, (2) sample audit results with priori
 
 ```
 seo-geo-audit-toolkit/
-├── index.html   # markup: hero, input panel (3 tabs), results dashboard
-├── style.css    # dark violet→cyan theme, rings, meters, responsive layout
-├── app.js       # parsing, 21 checks, scoring, rendering, export, sample data
-└── README.md    # this file
+├── index.html    # Atlas strip, ledger head, hero, input panel (3 tabs), results dashboard
+├── style.css     # Dual-theme Midnight/Daylight Atlas styling, graph grid, gauge rings, responsive layout
+├── theme-init.js # Sets data-theme before paint (stored choice → system preference → dark) and wires the ◐ Theme toggle
+├── app.js        # Parsing, 21 checks, scoring, rendering, export, sample data (unchanged from the original build)
+└── README.md     # This file
 ```
 
 ## Author
 
-Built by **Suryansh Thakur** — front-end developer and SEO practitioner extending into GEO / AI-search optimisation. A portfolio project demonstrating honest, client-side analysis: if a number appears in the UI, JavaScript computed it from your input.
+Built by **Suryansh Thakur** — front-end developer and SEO practitioner extending into GEO / AI-search optimisation. A portfolio project demonstrating honest, client-side analysis: if a number appears in the UI, JavaScript computed it from your input. Part of [The Builder's Atlas](https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects).
