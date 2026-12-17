@@ -1,0 +1,133 @@
+# SEO + GEO Audit Toolkit
+
+A free, in-browser audit tool that scores a web page for **classic SEO** *and* **GEO (generative engine optimisation)** — how ready the page is to be quoted and cited by AI answer engines like ChatGPT, Perplexity, Gemini and Google AI Overviews.
+
+Everything runs locally in your browser. No sign-up, no uploads, no fake data: every score is computed in JavaScript from the content you provide.
+
+> **Honest framing:** this is an educational / portfolio tool. Scores are transparent heuristics that guide improvements — they do not guarantee rankings or AI citations. Verify important decisions in Google Search Console.
+
+## What it does
+
+Paste a page's HTML (or enter its fields manually, or load the built-in sample) and get:
+
+- **Three scores** — Overall, SEO, and GEO — shown as animated score rings with a plain-language verdict
+- **21 itemised checks**, each rated Pass / Needs work / Fail / Info, with the measured evidence and a specific fix
+- A **“Fix these first”** priority list (fails first, heaviest-weighted first)
+- A **keyword-density bar** (healthy zone 0.5–2.5%) and a **Flesch readability gauge**
+- A page-stats strip (words, title/meta lengths, headings, alt coverage, links, schema…)
+- **Exportable reports** — download as Markdown (`.md`) or plain text (`.txt`), or copy a one-line summary
+
+## Why GEO matters
+
+Search is splitting in two. Classic SEO earns a ranking and a click; **GEO earns a citation inside the AI-generated answer itself**. Answer engines favour pages that:
+
+- name a clear entity/brand they can attribute claims to,
+- answer the question directly in the first lines (answer-first writing),
+- structure facts in lists and tables that are easy to extract,
+- mark up FAQs and articles with JSON-LD schema,
+- back claims with specific, citable statistics,
+- show author and date trust signals,
+- use semantic HTML so parsers can isolate the real content.
+
+This toolkit audits both layers side by side, so a page can win the click *and* the citation.
+
+## Features
+
+### Input modes
+1. **Paste HTML / text** — full HTML is parsed with `DOMParser`: title, meta description, headings, images, links, lists, tables, JSON-LD schema, semantic landmarks, author/date signals are all detected automatically. Plain text works too (structural checks simply report what is missing).
+2. **Manual entry** — title, meta description, heading outline (`H1: …` per line), body text, image/link counts, author/date and feature checkboxes. Character counters guide you to the ideal ranges as you type.
+3. **Fetch URL** — attempts a direct `fetch()`. Most sites block this via CORS (see Limitations); when that happens the tool explains the paste-HTML fallback instead of faking a result. No third-party proxy is used.
+4. **Load sample** — a realistic CRM-guide page with a few deliberate flaws (one image missing alt text, no TL;DR block), so you can see a meaningful audit instantly.
+
+### SEO checks (11)
+| Check | Rule of thumb |
+|---|---|
+| Title tag | 50–60 characters |
+| Meta description | 150–160 characters |
+| H1 heading | Exactly one |
+| Heading hierarchy | H1 → H2 → H3, no skipped levels |
+| Content depth | Word count (800+ for topical pages) |
+| Keyword density | 0.5–2.5%, plus placement in title / H1 / intro |
+| Readability | Flesch Reading Ease (syllables computed in JS) |
+| Image alt text | % of images with alt attributes |
+| Internal links | 3+ recommended |
+| External links | Credible citations present |
+| URL & HTTPS | HTTPS, clean slug, keyword-in-URL hint |
+
+### GEO checks (10)
+| Check | What it looks for |
+|---|---|
+| Entity / brand clarity | Brand mentions AI engines can attribute |
+| Question-style headings | H2s phrased like real prompts |
+| Answer-first paragraphs | Concise opening answer, short paragraphs |
+| FAQ & Article schema | `FAQPage` / `Article` JSON-LD detection |
+| Lists & tables | Extractable structured formats |
+| Author & date signals | Byline + publish/update date |
+| Citation-worthy statistics | %, prices, counts, dates worth quoting |
+| Semantic landmarks | `header`, `main`, `article`, `section`… |
+| Plain-language definitions | “X is a …” sentences for “what is” answers |
+| Summary / key takeaways | TL;DR-style block presence |
+
+### Scoring
+Each check returns a 0–100 score and a weight; category scores are weighted averages (checks that cannot be assessed — e.g. URL checks with no URL — are shown as Info and excluded, never scored as zero). Overall = 55% SEO + 45% GEO. Edge cases are guarded: empty input shows a friendly message, and no score can render as `NaN`.
+
+## Tech used
+
+- **Vanilla HTML5, CSS3, JavaScript (ES6+)** — no frameworks, no build step
+- `DOMParser` for HTML analysis, Blob + `URL.createObjectURL` for report downloads, Clipboard API for copy-summary
+- Google Fonts (Inter, Sora, JetBrains Mono) via CDN — the only external request
+- SVG score rings, CSS custom properties, responsive grid, `prefers-reduced-motion` support, ARIA-labelled tabs/meters, full keyboard navigation
+
+## How to run
+
+**Option 1 — just open it:** double-click `index.html` (or open it in any modern browser). Everything works from `file://`.
+
+**Option 2 — static server (recommended for the Fetch-URL demo):**
+
+```bash
+cd seo-geo-audit-toolkit
+python3 -m http.server 8000
+# then visit http://localhost:8000
+```
+
+**Option 3 — GitHub Pages:** push this folder to a repository, enable *Settings → Pages → Deploy from branch*, and the tool is live at `https://<username>.github.io/<repo>/`.
+
+## Screenshots
+
+<!-- TODO: add screenshots before publishing -->
+| Audit input | Results dashboard |
+|---|---|
+| _Screenshot placeholder — input panel with sample loaded_ | _Screenshot placeholder — score rings, meters and findings_ |
+
+Suggested captures: (1) hero + input panel, (2) sample audit results with priority fixes, (3) exported Markdown report, (4) mobile view.
+
+## Limitations
+
+- **CORS:** browsers block most cross-origin fetches, so “Fetch URL” only succeeds for sites that send permissive CORS headers. The reliable path is *view-source → copy → paste HTML*. This is a browser security feature, not a bug, and the tool deliberately does not route URLs through third-party proxies.
+- **Heuristics, not ground truth:** thresholds (e.g. title 50–60 chars, density 0.5–2.5%) are widely used guidelines, not ranking factors with fixed values. Flesch syllable counting is an approximation. Schema detection reads JSON-LD in the pasted HTML; JavaScript-rendered schema added at runtime will not appear in view-source.
+- **Single page only:** no crawling, no Core Web Vitals, no backlink or SERP data. Pair with Search Console / PageSpeed Insights for the full picture.
+- **GEO is evolving:** AI engines do not publish their citation criteria; these checks encode current best practice, not guarantees.
+
+## Future scope
+
+- Multi-page / sitemap audit with per-page scorecards
+- Live fetch via an optional user-supplied CORS proxy or a tiny serverless function
+- Core Web Vitals + render-blocking checks via PageSpeed Insights API
+- Keyword cannibalisation and internal-link graph views
+- “Rewrite suggestions” — auto-draft an answer-first intro or FAQ block from the page content
+- Save/compare audit history in `localStorage` with score-over-time charts
+- Export to PDF and shareable report links
+
+## Project structure
+
+```
+seo-geo-audit-toolkit/
+├── index.html   # markup: hero, input panel (3 tabs), results dashboard
+├── style.css    # dark violet→cyan theme, rings, meters, responsive layout
+├── app.js       # parsing, 21 checks, scoring, rendering, export, sample data
+└── README.md    # this file
+```
+
+## Author
+
+Built by **Suryansh Thakur** — front-end developer and SEO practitioner extending into GEO / AI-search optimisation. A portfolio project demonstrating honest, client-side analysis: if a number appears in the UI, JavaScript computed it from your input.
