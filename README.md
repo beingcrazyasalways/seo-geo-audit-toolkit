@@ -8,6 +8,8 @@ Everything runs locally in your browser. No sign-up, no uploads, no fake data: e
 
 > **Honest framing:** this is an educational / portfolio tool. Scores are transparent heuristics (simulated guidance) that guide improvements — they do not guarantee rankings or AI citations. Verify important decisions in Google Search Console.
 
+> **Languages / 言語:** This tool is bilingual — use the **EN / 日本語** switcher in the Atlas strip, or open it with `?lang=ja` (English: `?lang=en`). The choice is remembered on this device (`localStorage` key `atlas-lang`). All 21 checks, scores and exports are localized; the audit logic and scoring are identical in both languages, and the built-in sample page content stays in English (it is example page content, like your own input, which is never translated). / このツールは英語・日本語の2言語対応です。アトラスストリップの **EN / 日本語** スイッチャー、または `?lang=ja` で開いてください（英語は `?lang=en`）。選択はこのデバイスに保存されます（`localStorage` の `atlas-lang`）。21項目すべてのチェック、スコア、エクスポートがローカライズされ、監査ロジックとスコア計算は両言語で同一です。内蔵サンプルページのコンテンツは英語のままです（入力内容と同様、翻訳されることはありません）。
+
 ## Workshop identity & palette
 
 - **Workshop:** No. 2 — The Inspector's Ledger · SEO + GEO Audit Toolkit

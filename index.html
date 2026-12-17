@@ -1,28 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https:; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Inspector's Ledger · SEO + GEO Audit Toolkit — Workshop No. 2 | The Builder's Atlas</title>
-  <meta name="description" content="A free in-browser SEO and GEO (generative engine optimisation) audit tool. Check title, meta, headings, keyword density, readability, schema, and AI-answer readiness — no sign-up, all analysis runs locally." />
+  <title data-i18n-meta="meta.title">The Inspector's Ledger · SEO + GEO Audit Toolkit — Workshop No. 2 | The Builder's Atlas</title>
+  <meta name="description" data-i18n-meta="meta.description" content="A free in-browser SEO and GEO (generative engine optimisation) audit tool. Check title, meta, headings, keyword density, readability, schema, and AI-answer readiness — no sign-up, all analysis runs locally." />
+  <link rel="canonical" href="https://beingcrazyasalways.github.io/seo-geo-audit-toolkit/" />
+  <link rel="alternate" hreflang="en" href="https://beingcrazyasalways.github.io/seo-geo-audit-toolkit/" />
+  <link rel="alternate" hreflang="ja" href="https://beingcrazyasalways.github.io/seo-geo-audit-toolkit/?lang=ja" />
+  <link rel="alternate" hreflang="x-default" href="https://beingcrazyasalways.github.io/seo-geo-audit-toolkit/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://beingcrazyasalways.github.io/seo-geo-audit-toolkit/" />
+  <meta property="og:title" data-i18n-meta="meta.ogTitle" content="The Inspector's Ledger · SEO + GEO Audit Toolkit — Workshop No. 2" />
+  <meta property="og:description" data-i18n-meta="meta.ogDescription" content="Paste a page, get an honest SEO + GEO audit in seconds — computed locally, nothing uploaded." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" data-i18n-meta="meta.twTitle" content="The Inspector's Ledger · SEO + GEO Audit Toolkit — Workshop No. 2" />
+  <meta name="twitter:description" data-i18n-meta="meta.twDescription" content="Paste a page, get an honest SEO + GEO audit in seconds — computed locally, nothing uploaded." />
+  <script type="application/ld+json" id="ld-app">{"@context":"https://schema.org","@type":"WebApplication","name":"The Inspector's Ledger · SEO + GEO Audit Toolkit","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"en","author":{"@type":"Person","name":"Suryansh Thakur"},"isPartOf":{"@type":"WebSite","name":"The Builder's Atlas"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="theme-init.js?v=2"></script>
-  <link rel="stylesheet" href="style.css?v=2" />
+  <script src="theme-init.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body class="workshop workshop-2">
-  <a class="skip-link" href="#audit-form">Skip to audit tool</a>
+  <a class="skip-link" href="#audit-form" data-i18n="seo.skip">Skip to audit tool</a>
 
   <div class="atlas-strip">
-    <a class="atlas-brand" rel="noopener noreferrer" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects" aria-label="Back to The Builder's Atlas portfolio">
+    <a class="atlas-brand" rel="noopener noreferrer" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects" data-i18n-attr="aria-label:common.backAtlasAria" data-i18n-attr="aria-label:common.backAtlasAria" aria-label="Back to The Builder's Atlas portfolio">
       <span class="compass" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="16.5"></circle><path d="M20 1.5v5M20 33.5v5M1.5 20h5M33.5 20h5"></path><text x="20" y="24.5" text-anchor="middle">ST</text></svg></span>
-      <span class="atlas-strip-text">Workshop No. 2 — a Suryansh Thakur build · Part of The Builder's Atlas</span>
+      <span class="atlas-strip-text" data-i18n="common.stripText">Workshop No. 2 — a Suryansh Thakur build · Part of The Builder's Atlas</span>
     </a>
     <span class="atlas-strip-actions">
-      <a class="atlas-back" rel="noopener noreferrer" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects">← Back to the Atlas</a>
-      <button type="button" class="theme-toggle" id="atlasThemeToggle" aria-pressed="false">◐ Theme</button>
+      <a class="atlas-back" rel="noopener noreferrer" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects" data-i18n="common.backAtlas">← Back to the Atlas</a>
+      <span class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:common.language"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button><button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日本語</button></span>
+      <button type="button" class="theme-toggle" id="atlasThemeToggle" aria-pressed="false" data-i18n="common.theme">◐ Theme</button>
     </span>
   </div>
 
@@ -30,130 +43,130 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#" aria-label="SEO plus GEO Audit Toolkit home">
+      <a class="brand" href="#" aria-label="SEO plus GEO Audit Toolkit home" data-i18n-attr="aria-label:seo.brandAria">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32" width="30" height="30" fill="none"><circle cx="14" cy="14" r="8" stroke="url(#g1)" stroke-width="3"/><path d="M20 20 L27 27" stroke="url(#g1)" stroke-width="3" stroke-linecap="round"/><path d="M10.5 14h7M14 10.5v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="g1" x1="0" y1="0" x2="32" y2="32"><stop class="gs-a"/><stop offset="1" class="gs-b"/></linearGradient></defs></svg>
         </span>
-        <span class="brand-text">SEO<span class="grad">+GEO</span> Audit Toolkit</span>
+        <span class="brand-text">SEO<span class="grad">+GEO</span> <span data-i18n="seo.brandSuffix">Audit Toolkit</span></span>
       </a>
-      <nav class="header-nav" aria-label="Primary">
-        <a href="#tool">Tool</a>
-        <a href="#how">How it works</a>
-        <a href="#checks">Checks</a>
-        <a href="#about">About GEO</a>
+      <nav class="header-nav" aria-label="Primary" data-i18n-attr="aria-label:seo.navAria">
+        <a href="#tool" data-i18n="seo.nav.tool">Tool</a>
+        <a href="#how" data-i18n="seo.nav.how">How it works</a>
+        <a href="#checks" data-i18n="seo.nav.checks">Checks</a>
+        <a href="#about" data-i18n="seo.nav.about">About GEO</a>
       </nav>
-      <span class="badge badge-live"><span class="dot" aria-hidden="true"></span> 100% in-browser</span>
+      <span class="badge badge-live"><span class="dot" aria-hidden="true"></span> <span data-i18n="seo.badgeLive">100% in-browser</span></span>
     </div>
   </header>
 
   <main>
     <section class="hero container">
       <div class="ledger-head">
-        <span class="ledger-stamp">Inspector's Ledger</span>
-        <span class="ledger-meta">Workshop No. 2 · SEO + GEO Audit Toolkit · Entry: page audit · Scores are heuristics (simulated guidance), computed locally</span>
+        <span class="ledger-stamp" data-i18n="seo.ledgerStamp">Inspector's Ledger</span>
+        <span class="ledger-meta" data-i18n="seo.ledgerMeta">Workshop No. 2 · SEO + GEO Audit Toolkit · Entry: page audit · Scores are heuristics (simulated guidance), computed locally</span>
       </div>
-      <p class="eyebrow">Portfolio tool · SEO × AI Search · No sign-up</p>
-      <h1 class="stamp-title">Will Google <em>and</em> AI answer engines<br />choose your page?</h1>
-      <p class="hero-sub">Paste a page, get an honest SEO + GEO audit in seconds — title, headings, keyword density, readability, schema, and whether ChatGPT, Perplexity or Google AI Overviews can actually quote you. Everything is computed locally from your input. Nothing is uploaded.</p>
+      <p class="eyebrow" data-i18n="seo.eyebrow">Portfolio tool · SEO × AI Search · No sign-up</p>
+      <h1 class="stamp-title" data-i18n-html="seo.h1">Will Google <em>and</em> AI answer engines<br />choose your page?</h1>
+      <p class="hero-sub" data-i18n="seo.heroSub">Paste a page, get an honest SEO + GEO audit in seconds — title, headings, keyword density, readability, schema, and whether ChatGPT, Perplexity or Google AI Overviews can actually quote you. Everything is computed locally from your input. Nothing is uploaded.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#tool">Run a free audit ↓</a>
-        <button class="btn btn-ghost" type="button" data-load-sample>Try the sample page</button>
+        <a class="btn btn-primary" href="#tool" data-i18n="seo.runFree">Run a free audit ↓</a>
+        <button class="btn btn-ghost" type="button" data-load-sample data-i18n="seo.trySample">Try the sample page</button>
       </div>
-      <ul class="hero-stats" aria-label="What this tool checks">
-        <li><strong>11</strong><span>SEO checks</span></li>
-        <li><strong>10</strong><span>GEO checks</span></li>
-        <li><strong>0</strong><span>data uploaded</span></li>
-        <li><strong>.md</strong><span>report export</span></li>
+      <ul class="hero-stats" aria-label="What this tool checks" data-i18n-attr="aria-label:seo.heroStatsAria">
+        <li><strong>11</strong><span data-i18n="seo.statSeo">SEO checks</span></li>
+        <li><strong>10</strong><span data-i18n="seo.statGeo">GEO checks</span></li>
+        <li><strong>0</strong><span data-i18n="seo.statUpload">data uploaded</span></li>
+        <li><strong>.md</strong><span data-i18n="seo.statExport">report export</span></li>
       </ul>
-      <p class="honest-note"><strong>Honest framing:</strong> this is an educational / portfolio audit tool. Scores are heuristic guidance computed from the content you provide — not a ranking guarantee, and not a substitute for Search Console or a full crawl.</p>
+      <p class="honest-note" data-i18n-html="seo.honest"><strong>Honest framing:</strong> this is an educational / portfolio audit tool. Scores are heuristic guidance computed from the content you provide — not a ranking guarantee, and not a substitute for Search Console or a full crawl.</p>
     </section>
 
     <section class="container tool-section" id="tool" aria-labelledby="tool-heading">
-      <h2 id="tool-heading" class="sr-only">Audit tool</h2>
+      <h2 id="tool-heading" class="sr-only" data-i18n="seo.toolHeading">Audit tool</h2>
       <div class="tool-grid">
         <!-- INPUT PANEL -->
         <form class="panel input-panel" id="audit-form" novalidate>
           <div class="panel-head">
-            <h3>1 · Add your page</h3>
-            <span class="panel-hint">All analysis runs on your device</span>
+            <h3 data-i18n="seo.panel1">1 · Add your page</h3>
+            <span class="panel-hint" data-i18n="seo.panel1Hint">All analysis runs on your device</span>
           </div>
 
-          <div class="tabs" role="tablist" aria-label="Input mode">
-            <button type="button" role="tab" id="tab-paste" aria-controls="panel-paste" aria-selected="true" class="tab is-active" data-tab="paste">Paste HTML / text</button>
-            <button type="button" role="tab" id="tab-manual" aria-controls="panel-manual" aria-selected="false" class="tab" data-tab="manual">Manual entry</button>
-            <button type="button" role="tab" id="tab-fetch" aria-controls="panel-fetch" aria-selected="false" class="tab" data-tab="fetch">Fetch URL</button>
+          <div class="tabs" role="tablist" aria-label="Input mode" data-i18n-attr="aria-label:seo.tabsAria">
+            <button type="button" role="tab" id="tab-paste" aria-controls="panel-paste" aria-selected="true" class="tab is-active" data-tab="paste" data-i18n="seo.tabPaste">Paste HTML / text</button>
+            <button type="button" role="tab" id="tab-manual" aria-controls="panel-manual" aria-selected="false" class="tab" data-tab="manual" data-i18n="seo.tabManual">Manual entry</button>
+            <button type="button" role="tab" id="tab-fetch" aria-controls="panel-fetch" aria-selected="false" class="tab" data-tab="fetch" data-i18n="seo.tabFetch">Fetch URL</button>
           </div>
 
           <!-- Paste mode -->
           <div class="tab-panel is-active" id="panel-paste" role="tabpanel" aria-labelledby="tab-paste">
-            <label for="html-input">Page HTML or plain text</label>
-            <textarea id="html-input" rows="11" spellcheck="false" placeholder="Paste your page HTML here (view-source → copy), or paste plain article text…&#10;&#10;Tip: full HTML gives the richest audit — title, meta, headings, images, links, schema and semantic tags are all detected automatically."></textarea>
+            <label for="html-input" data-i18n="seo.htmlLabel">Page HTML or plain text</label>
+            <textarea id="html-input" rows="11" spellcheck="false" data-i18n-attr="placeholder:seo.htmlPh" placeholder="Paste your page HTML here (view-source → copy), or paste plain article text…&#10;&#10;Tip: full HTML gives the richest audit — title, meta, headings, images, links, schema and semantic tags are all detected automatically."></textarea>
             <div class="field-row">
               <span class="char-count" id="html-count" aria-live="polite">0 characters</span>
-              <button type="button" class="link-btn" data-load-sample>Load sample page</button>
+              <button type="button" class="link-btn" data-load-sample data-i18n="seo.loadSample">Load sample page</button>
             </div>
           </div>
 
           <!-- Manual mode -->
           <div class="tab-panel" id="panel-manual" role="tabpanel" aria-labelledby="tab-manual" hidden>
-            <label for="m-title">Page title <span class="label-hint">(ideal 50–60 characters)</span></label>
-            <input id="m-title" type="text" placeholder="e.g. Best CRM Software for Small Businesses in India (2026)" autocomplete="off" />
+            <label for="m-title"><span data-i18n="seo.mTitle">Page title</span> <span class="label-hint" data-i18n="seo.mTitleHint">(ideal 50–60 characters)</span></label>
+            <input id="m-title" type="text" data-i18n-attr="placeholder:seo.mTitlePh" placeholder="e.g. Best CRM Software for Small Businesses in India (2026)" autocomplete="off" />
             <span class="char-count" id="m-title-count">0 / 50–60</span>
 
-            <label for="m-meta">Meta description <span class="label-hint">(ideal 150–160 characters)</span></label>
-            <textarea id="m-meta" rows="3" placeholder="A concise summary that earns the click and can be quoted by AI engines…"></textarea>
+            <label for="m-meta"><span data-i18n="seo.mMeta">Meta description</span> <span class="label-hint" data-i18n="seo.mMetaHint">(ideal 150–160 characters)</span></label>
+            <textarea id="m-meta" rows="3" data-i18n-attr="placeholder:seo.mMetaPh" placeholder="A concise summary that earns the click and can be quoted by AI engines…"></textarea>
             <span class="char-count" id="m-meta-count">0 / 150–160</span>
 
-            <label for="m-headings">Headings <span class="label-hint">(one per line, prefix with H1:, H2:, H3:)</span></label>
-            <textarea id="m-headings" rows="5" spellcheck="false" placeholder="H1: Best CRM Software for Small Businesses&#10;H2: What is a CRM?&#10;H2: How much does CRM software cost?&#10;H3: Pricing by team size"></textarea>
+            <label for="m-headings"><span data-i18n="seo.mHeadings">Headings</span> <span class="label-hint" data-i18n="seo.mHeadingsHint">(one per line, prefix with H1:, H2:, H3:)</span></label>
+            <textarea id="m-headings" rows="5" spellcheck="false" data-i18n-attr="placeholder:seo.mHeadingsPh" placeholder="H1: Best CRM Software for Small Businesses&#10;H2: What is a CRM?&#10;H2: How much does CRM software cost?&#10;H3: Pricing by team size"></textarea>
 
-            <label for="m-body">Body text</label>
-            <textarea id="m-body" rows="7" placeholder="Paste the main article / page copy here…"></textarea>
+            <label for="m-body" data-i18n="seo.mBody">Body text</label>
+            <textarea id="m-body" rows="7" data-i18n-attr="placeholder:seo.mBodyPh" placeholder="Paste the main article / page copy here…"></textarea>
 
             <div class="manual-grid">
               <div>
-                <label for="m-images-total">Total images</label>
+                <label for="m-images-total" data-i18n="seo.mImagesTotal">Total images</label>
                 <input id="m-images-total" type="number" min="0" inputmode="numeric" placeholder="0" />
               </div>
               <div>
-                <label for="m-images-alt">Images with alt text</label>
+                <label for="m-images-alt" data-i18n="seo.mImagesAlt">Images with alt text</label>
                 <input id="m-images-alt" type="number" min="0" inputmode="numeric" placeholder="0" />
               </div>
               <div>
-                <label for="m-links-in">Internal links</label>
+                <label for="m-links-in" data-i18n="seo.mLinksIn">Internal links</label>
                 <input id="m-links-in" type="number" min="0" inputmode="numeric" placeholder="0" />
               </div>
               <div>
-                <label for="m-links-out">External links</label>
+                <label for="m-links-out" data-i18n="seo.mLinksOut">External links</label>
                 <input id="m-links-out" type="number" min="0" inputmode="numeric" placeholder="0" />
               </div>
               <div>
-                <label for="m-author">Author name</label>
-                <input id="m-author" type="text" placeholder="e.g. Priya Sharma" autocomplete="off" />
+                <label for="m-author" data-i18n="seo.mAuthor">Author name</label>
+                <input id="m-author" type="text" data-i18n-attr="placeholder:seo.mAuthorPh" placeholder="e.g. Priya Sharma" autocomplete="off" />
               </div>
               <div>
-                <label for="m-date">Published / updated date</label>
-                <input id="m-date" type="text" placeholder="e.g. 12 Dec 2026" autocomplete="off" />
+                <label for="m-date" data-i18n="seo.mDate">Published / updated date</label>
+                <input id="m-date" type="text" data-i18n-attr="placeholder:seo.mDatePh" placeholder="e.g. 12 Dec 2026" autocomplete="off" />
               </div>
             </div>
             <fieldset class="check-fieldset">
-              <legend>Page features</legend>
-              <label class="check"><input type="checkbox" id="m-has-lists" /> Has bullet / numbered lists</label>
-              <label class="check"><input type="checkbox" id="m-has-tables" /> Has a data table</label>
-              <label class="check"><input type="checkbox" id="m-has-faq" /> Has FAQ section / FAQ schema</label>
-              <label class="check"><input type="checkbox" id="m-has-article-schema" /> Has Article schema</label>
-              <label class="check"><input type="checkbox" id="m-has-semantic" /> Uses semantic HTML (main, article, section…)</label>
+              <legend data-i18n="seo.features">Page features</legend>
+              <label class="check"><input type="checkbox" id="m-has-lists" /> <span data-i18n="seo.fLists">Has bullet / numbered lists</span></label>
+              <label class="check"><input type="checkbox" id="m-has-tables" /> <span data-i18n="seo.fTables">Has a data table</span></label>
+              <label class="check"><input type="checkbox" id="m-has-faq" /> <span data-i18n="seo.fFaq">Has FAQ section / FAQ schema</span></label>
+              <label class="check"><input type="checkbox" id="m-has-article-schema" /> <span data-i18n="seo.fArticle">Has Article schema</span></label>
+              <label class="check"><input type="checkbox" id="m-has-semantic" /> <span data-i18n="seo.fSemantic">Uses semantic HTML (main, article, section…)</span></label>
             </fieldset>
           </div>
 
           <!-- Fetch mode -->
           <div class="tab-panel" id="panel-fetch" role="tabpanel" aria-labelledby="tab-fetch" hidden>
-            <label for="fetch-url">Page URL to fetch</label>
+            <label for="fetch-url" data-i18n="seo.fetchLabel">Page URL to fetch</label>
             <div class="fetch-row">
               <input id="fetch-url" type="url" placeholder="https://example.com/your-page" autocomplete="off" inputmode="url" />
-              <button type="button" class="btn btn-secondary" id="fetch-btn">Fetch</button>
+              <button type="button" class="btn btn-secondary" id="fetch-btn" data-i18n="seo.fetchBtn">Fetch</button>
             </div>
-            <div class="callout callout-warn">
+            <div class="callout callout-warn" data-i18n-html="seo.cors">
               <strong>About CORS:</strong> browsers block most cross-site fetches, so this often fails — that is expected, not a bug. If it fails, use <em>view-source:</em> on the page, copy the HTML, and paste it in the first tab. We deliberately do <strong>not</strong> route your URL through a third-party proxy.
             </div>
             <p class="fetch-status" id="fetch-status" aria-live="polite"></p>
@@ -163,154 +176,154 @@
 
           <div class="common-fields">
             <div>
-              <label for="keyword">Target keyword / phrase</label>
-              <input id="keyword" type="text" placeholder="e.g. crm software" autocomplete="off" />
+              <label for="keyword" data-i18n="seo.keyword">Target keyword / phrase</label>
+              <input id="keyword" type="text" data-i18n-attr="placeholder:seo.keywordPh" placeholder="e.g. crm software" autocomplete="off" />
             </div>
             <div>
-              <label for="brand">Brand / entity name <span class="label-hint">(for GEO)</span></label>
-              <input id="brand" type="text" placeholder="e.g. Acme CRM" autocomplete="off" />
+              <label for="brand"><span data-i18n="seo.brand">Brand / entity name</span> <span class="label-hint" data-i18n="seo.brandHint">(for GEO)</span></label>
+              <input id="brand" type="text" data-i18n-attr="placeholder:seo.brandPh" placeholder="e.g. Acme CRM" autocomplete="off" />
             </div>
             <div>
-              <label for="page-url">Page URL <span class="label-hint">(optional, for HTTPS / slug checks)</span></label>
-              <input id="page-url" type="url" placeholder="https://example.com/crm-software-guide" autocomplete="off" inputmode="url" />
+              <label for="page-url"><span data-i18n="seo.pageUrl">Page URL</span> <span class="label-hint" data-i18n="seo.pageUrlHint">(optional, for HTTPS / slug checks)</span></label>
+              <input id="page-url" type="url" data-i18n-attr="placeholder:seo.pageUrlPh" placeholder="https://example.com/crm-software-guide" autocomplete="off" inputmode="url" />
             </div>
           </div>
 
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary btn-lg" id="run-btn">Run audit →</button>
-            <button type="button" class="btn btn-ghost" data-load-sample>Load sample</button>
-            <button type="button" class="btn btn-ghost" id="clear-btn">Clear / reset</button>
+            <button type="submit" class="btn btn-primary btn-lg" id="run-btn" data-i18n="seo.runAudit">Run audit →</button>
+            <button type="button" class="btn btn-ghost" data-load-sample data-i18n="seo.loadSampleShort">Load sample</button>
+            <button type="button" class="btn btn-ghost" id="clear-btn" data-i18n="seo.clear">Clear / reset</button>
           </div>
           <p class="form-msg" id="form-msg" role="alert" aria-live="assertive"></p>
-          <p class="privacy-note">🔒 Your content never leaves this tab. Close the tab and it is gone.</p>
+          <p class="privacy-note" data-i18n="seo.privacy">🔒 Your content never leaves this tab. Close the tab and it is gone.</p>
         </form>
 
         <!-- RESULTS PANEL -->
         <section class="panel results-panel" aria-labelledby="results-heading" aria-live="polite">
           <div class="panel-head">
-            <h3 id="results-heading">2 · Your audit results</h3>
+            <h3 id="results-heading" data-i18n="seo.resultsHeading">2 · Your audit results</h3>
             <div class="export-actions" id="export-actions" hidden>
-              <button type="button" class="btn btn-small" id="download-md">↓ .md report</button>
-              <button type="button" class="btn btn-small" id="download-txt">↓ .txt</button>
-              <button type="button" class="btn btn-small btn-ghost" id="copy-summary">Copy summary</button>
+              <button type="button" class="btn btn-small" id="download-md" data-i18n="seo.dlMd">↓ .md report</button>
+              <button type="button" class="btn btn-small" id="download-txt" data-i18n="seo.dlTxt">↓ .txt</button>
+              <button type="button" class="btn btn-small btn-ghost" id="copy-summary" data-i18n="seo.copySummary">Copy summary</button>
             </div>
           </div>
 
           <div id="results-empty" class="results-empty">
             <div class="empty-ring" aria-hidden="true">?</div>
-            <h4>No audit yet</h4>
-            <p>Add a page on the left — or load the sample — then press <strong>Run audit</strong>. You will get an overall score, separate SEO and GEO scores, and a fix list you can work through top to bottom.</p>
-            <button type="button" class="btn btn-secondary" data-load-sample>Load sample &amp; audit it</button>
+            <h4 data-i18n="seo.emptyTitle">No audit yet</h4>
+            <p data-i18n-html="seo.emptyBody">Add a page on the left — or load the sample — then press <strong>Run audit</strong>. You will get an overall score, separate SEO and GEO scores, and a fix list you can work through top to bottom.</p>
+            <button type="button" class="btn btn-secondary" data-load-sample data-i18n="seo.loadSampleAudit">Load sample &amp; audit it</button>
           </div>
 
           <div id="results-body" hidden>
-            <div class="scores" role="group" aria-label="Scores">
+            <div class="scores" role="group" aria-label="Scores" data-i18n-attr="aria-label:seo.scoresAria">
               <div class="score-card score-main">
                 <div class="ring-wrap">
-                  <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Overall score">
+                  <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Overall score" data-i18n-attr="aria-label:seo.overallAria">
                     <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="120" y2="120"><stop class="gs-a"/><stop offset="1" class="gs-b"/></linearGradient></defs>
                     <circle class="ring-bg" cx="60" cy="60" r="52" />
                     <circle class="ring-fg" id="ring-overall" cx="60" cy="60" r="52" />
                   </svg>
                   <div class="ring-center"><strong id="score-overall">–</strong><span>/ 100</span></div>
                 </div>
-                <h4>Overall</h4>
+                <h4 data-i18n="seo.overall">Overall</h4>
                 <p id="verdict-overall" class="verdict"></p>
               </div>
               <div class="score-card">
                 <div class="ring-wrap small">
-                  <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="SEO score">
+                  <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="SEO score" data-i18n-attr="aria-label:seo.seoAria">
                     <circle class="ring-bg" cx="60" cy="60" r="52" />
                     <circle class="ring-fg ring-seo" id="ring-seo" cx="60" cy="60" r="52" />
                   </svg>
                   <div class="ring-center"><strong id="score-seo">–</strong></div>
                 </div>
                 <h4>SEO</h4>
-                <p class="score-sub">Search-engine basics</p>
+                <p class="score-sub" data-i18n="seo.seoSub">Search-engine basics</p>
               </div>
               <div class="score-card">
                 <div class="ring-wrap small">
-                  <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="GEO score">
+                  <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="GEO score" data-i18n-attr="aria-label:seo.geoAria">
                     <circle class="ring-bg" cx="60" cy="60" r="52" />
                     <circle class="ring-fg ring-geo" id="ring-geo" cx="60" cy="60" r="52" />
                   </svg>
                   <div class="ring-center"><strong id="score-geo">–</strong></div>
                 </div>
                 <h4>GEO</h4>
-                <p class="score-sub">AI-answer readiness</p>
+                <p class="score-sub" data-i18n="seo.geoSub">AI-answer readiness</p>
               </div>
             </div>
 
             <div class="meters">
               <div class="meter-card">
-                <div class="meter-head"><h4>Keyword density</h4><span id="kw-value">—</span></div>
-                <div class="meter-track" role="img" aria-label="Keyword density meter"><div class="meter-fill" id="kw-fill"></div><span class="meter-zone" aria-hidden="true"></span></div>
-                <p class="meter-note" id="kw-note">Enter a target keyword to measure density. Healthy range: 0.5–2.5%.</p>
+                <div class="meter-head"><h4 data-i18n="seo.kwTitle">Keyword density</h4><span id="kw-value">—</span></div>
+                <div class="meter-track" role="img" aria-label="Keyword density meter" data-i18n-attr="aria-label:seo.kwMeterAria"><div class="meter-fill" id="kw-fill"></div><span class="meter-zone" aria-hidden="true"></span></div>
+                <p class="meter-note" id="kw-note" data-i18n="seo.kwNoteDefault">Enter a target keyword to measure density. Healthy range: 0.5–2.5%.</p>
               </div>
               <div class="meter-card">
-                <div class="meter-head"><h4>Readability · Flesch</h4><span id="read-value">—</span></div>
-                <div class="meter-track" role="img" aria-label="Readability meter"><div class="meter-fill meter-read" id="read-fill"></div></div>
-                <p class="meter-note" id="read-note">60–80 reads easily for most audiences. Higher = easier.</p>
+                <div class="meter-head"><h4 data-i18n="seo.readTitle">Readability · Flesch</h4><span id="read-value">—</span></div>
+                <div class="meter-track" role="img" aria-label="Readability meter" data-i18n-attr="aria-label:seo.readMeterAria"><div class="meter-fill meter-read" id="read-fill"></div></div>
+                <p class="meter-note" id="read-note" data-i18n="seo.readNoteDefault">60–80 reads easily for most audiences. Higher = easier.</p>
               </div>
             </div>
 
-            <dl class="stats-grid" id="stats-grid" aria-label="Page statistics"></dl>
+            <dl class="stats-grid" id="stats-grid" aria-label="Page statistics" data-i18n-attr="aria-label:seo.statsAria"></dl>
 
             <div class="priority-box" id="priority-box" hidden>
-              <h4>⚡ Fix these first</h4>
+              <h4 data-i18n="seo.priorityTitle">⚡ Fix these first</h4>
               <ol id="priority-list"></ol>
             </div>
 
-            <h4 class="findings-title">SEO findings <span class="findings-count" id="seo-count"></span></h4>
+            <h4 class="findings-title"><span data-i18n="seo.seoFindings">SEO findings</span> <span class="findings-count" id="seo-count"></span></h4>
             <ul class="findings" id="seo-findings"></ul>
 
-            <h4 class="findings-title">GEO findings — AI-answer readiness <span class="findings-count" id="geo-count"></span></h4>
+            <h4 class="findings-title"><span data-i18n="seo.geoFindings">GEO findings — AI-answer readiness</span> <span class="findings-count" id="geo-count"></span></h4>
             <ul class="findings" id="geo-findings"></ul>
 
-            <p class="results-foot">Scores are weighted heuristics from the content provided. Re-run after each fix — small, specific improvements move the needle fastest.</p>
+            <p class="results-foot" data-i18n="seo.resultsFoot">Scores are weighted heuristics from the content provided. Re-run after each fix — small, specific improvements move the needle fastest.</p>
           </div>
         </section>
       </div>
     </section>
 
     <section class="container info-section" id="how">
-      <h2>How it works</h2>
+      <h2 data-i18n="seo.howTitle">How it works</h2>
       <div class="cards-3">
-        <article class="info-card"><span class="step">01</span><h3>Paste, type, or fetch</h3><p>Paste full HTML for the deepest audit, enter fields manually for a draft, or try fetching a URL (with an honest CORS fallback). The sample page shows everything instantly.</p></article>
-        <article class="info-card"><span class="step">02</span><h3>21 checks, computed live</h3><p>Your browser parses the page with <code>DOMParser</code>, counts words, syllables and links, detects JSON-LD schema and semantic landmarks, then scores every check — no server, no fake numbers.</p></article>
-        <article class="info-card"><span class="step">03</span><h3>Fix, re-run, export</h3><p>Every finding comes with a specific fix. Work the “fix these first” list, re-run to watch scores climb, then download a Markdown or text report to share with a client or team.</p></article>
+        <article class="info-card"><span class="step">01</span><h3 data-i18n="seo.how1Title">Paste, type, or fetch</h3><p data-i18n="seo.how1Body">Paste full HTML for the deepest audit, enter fields manually for a draft, or try fetching a URL (with an honest CORS fallback). The sample page shows everything instantly.</p></article>
+        <article class="info-card"><span class="step">02</span><h3 data-i18n="seo.how2Title">21 checks, computed live</h3><p data-i18n-html="seo.how2Body">Your browser parses the page with <code>DOMParser</code>, counts words, syllables and links, detects JSON-LD schema and semantic landmarks, then scores every check — no server, no fake numbers.</p></article>
+        <article class="info-card"><span class="step">03</span><h3 data-i18n="seo.how3Title">Fix, re-run, export</h3><p data-i18n="seo.how3Body">Every finding comes with a specific fix. Work the “fix these first” list, re-run to watch scores climb, then download a Markdown or text report to share with a client or team.</p></article>
       </div>
     </section>
 
     <section class="container info-section" id="checks">
-      <h2>What gets checked</h2>
+      <h2 data-i18n="seo.checksTitle">What gets checked</h2>
       <div class="checks-grid">
         <div class="check-col">
-          <h3><span class="tag tag-seo">SEO</span> Search basics</h3>
+          <h3><span class="tag tag-seo">SEO</span> <span data-i18n="seo.checksSeoTitle">Search basics</span></h3>
           <ul>
-            <li>Title length (50–60) &amp; meta description (150–160)</li>
-            <li>Exactly one H1; clean heading hierarchy, no skipped levels</li>
-            <li>Word count &amp; content depth</li>
-            <li>Keyword density, plus keyword in title / H1 / intro</li>
-            <li>Flesch reading ease, computed from syllables</li>
-            <li>Image alt-text coverage</li>
-            <li>Internal &amp; external link counts</li>
-            <li>HTTPS and URL slug hints (when a URL is given)</li>
+            <li data-i18n="seo.checkSeo1">Title length (50–60) &amp; meta description (150–160)</li>
+            <li data-i18n="seo.checkSeo2">Exactly one H1; clean heading hierarchy, no skipped levels</li>
+            <li data-i18n="seo.checkSeo3">Word count &amp; content depth</li>
+            <li data-i18n="seo.checkSeo4">Keyword density, plus keyword in title / H1 / intro</li>
+            <li data-i18n="seo.checkSeo5">Flesch reading ease, computed from syllables</li>
+            <li data-i18n="seo.checkSeo6">Image alt-text coverage</li>
+            <li data-i18n="seo.checkSeo7">Internal &amp; external link counts</li>
+            <li data-i18n="seo.checkSeo8">HTTPS and URL slug hints (when a URL is given)</li>
           </ul>
         </div>
         <div class="check-col">
-          <h3><span class="tag tag-geo">GEO</span> AI-answer readiness</h3>
+          <h3><span class="tag tag-geo">GEO</span> <span data-i18n="seo.checksGeoTitle">AI-answer readiness</span></h3>
           <ul>
-            <li>Clear entity / brand mentions an AI can attribute</li>
-            <li>Question-style headings that match real prompts</li>
-            <li>Answer-first, concise opening paragraphs</li>
-            <li>FAQPage &amp; Article JSON-LD schema detection</li>
-            <li>Lists and tables AI engines love to extract</li>
-            <li>Author &amp; date trust signals</li>
-            <li>Citation-worthy statistics (numbers, %, prices)</li>
-            <li>Semantic landmarks: header, main, article, section</li>
-            <li>Plain-language definitions (“X is …”)</li>
-            <li>TL;DR / key-takeaways summary presence</li>
+            <li data-i18n="seo.checkGeo1">Clear entity / brand mentions an AI can attribute</li>
+            <li data-i18n="seo.checkGeo2">Question-style headings that match real prompts</li>
+            <li data-i18n="seo.checkGeo3">Answer-first, concise opening paragraphs</li>
+            <li data-i18n="seo.checkGeo4">FAQPage &amp; Article JSON-LD schema detection</li>
+            <li data-i18n="seo.checkGeo5">Lists and tables AI engines love to extract</li>
+            <li data-i18n="seo.checkGeo6">Author &amp; date trust signals</li>
+            <li data-i18n="seo.checkGeo7">Citation-worthy statistics (numbers, %, prices)</li>
+            <li data-i18n="seo.checkGeo8">Semantic landmarks: header, main, article, section</li>
+            <li data-i18n="seo.checkGeo9">Plain-language definitions (“X is …”)</li>
+            <li data-i18n="seo.checkGeo10">TL;DR / key-takeaways summary presence</li>
           </ul>
         </div>
       </div>
@@ -318,26 +331,27 @@
 
     <section class="container info-section" id="about">
       <div class="about-box">
-        <h2>Why GEO matters now</h2>
-        <p>Search is splitting in two. Classic SEO earns a ranking and a click; <strong>GEO — generative engine optimisation</strong> — earns a <em>citation inside the answer itself</em> on ChatGPT, Perplexity, Gemini and Google AI Overviews. Those engines favour pages that state entities clearly, answer the question in the first lines, structure facts in lists and tables, mark up FAQs with schema, and back claims with citable numbers.</p>
-        <p>This toolkit audits both layers side by side, so a page can win the click <em>and</em> the citation. It is a portfolio project by a front-end developer and SEO practitioner extending into AI-search optimisation — built with vanilla HTML, CSS and JavaScript, with every score computed honestly in your browser.</p>
+        <h2 data-i18n="seo.aboutTitle">Why GEO matters now</h2>
+        <p data-i18n-html="seo.about1">Search is splitting in two. Classic SEO earns a ranking and a click; <strong>GEO — generative engine optimisation</strong> — earns a <em>citation inside the answer itself</em> on ChatGPT, Perplexity, Gemini and Google AI Overviews. Those engines favour pages that state entities clearly, answer the question in the first lines, structure facts in lists and tables, mark up FAQs with schema, and back claims with citable numbers.</p>
+        <p data-i18n-html="seo.about2">This toolkit audits both layers side by side, so a page can win the click <em>and</em> the citation. It is a portfolio project by a front-end developer and SEO practitioner extending into AI-search optimisation — built with vanilla HTML, CSS and JavaScript, with every score computed honestly in your browser.</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong>SEO+GEO Audit Toolkit</strong> · Built with vanilla HTML/CSS/JS · All analysis runs locally in your browser.</p>
-      <p class="footer-sub">Educational / portfolio tool — heuristic guidance, not a ranking guarantee. Verify important decisions in Google Search Console.</p>
+      <p data-i18n-html="seo.footerMain"><strong>SEO+GEO Audit Toolkit</strong> · Built with vanilla HTML/CSS/JS · All analysis runs locally in your browser.</p>
+      <p class="footer-sub" data-i18n="seo.footerSub">Educational / portfolio tool — heuristic guidance, not a ranking guarantee. Verify important decisions in Google Search Console.</p>
     </div>
   </footer>
 
   <footer class="atlas-footer">
-    <p class="atlas-footer-main">Built by Suryansh Thakur — front-end demo, runs entirely in your browser. Part of The Builder's Atlas.</p>
-    <p class="atlas-links"><a rel="noopener noreferrer" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects">Portfolio — The Builder's Atlas</a> · <a rel="noopener noreferrer" href="https://github.com/beingcrazyasalways/seo-geo-audit-toolkit">GitHub repository</a></p>
-    <p class="palette-dots" aria-label="Palette: Ink Black #0B0C0E, Bone #EDE9E1, Glacier Teal #6FB7A5 (dark) / #2E7D6B (light)"><span class="dot-swatch sw-bg" title="Ink Black #0B0C0E / Paper #FAF8F3"></span><span class="dot-swatch sw-text" title="Bone #EDE9E1 / Ink #17181A"></span><span class="dot-swatch sw-accent" title="Glacier Teal dark #6FB7A5"></span><span class="dot-swatch sw-accent-text" title="Glacier Teal light #2E7D6B"></span><span class="palette-note">Glacier Teal · Midnight / Daylight Atlas</span></p>
+    <p class="atlas-footer-main" data-i18n="common.footerMain">Built by Suryansh Thakur — front-end demo, runs entirely in your browser. Part of The Builder's Atlas.</p>
+    <p class="atlas-links"><a rel="noopener noreferrer" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects" data-i18n="common.footerPortfolio" data-i18n="common.footerPortfolio">Portfolio — The Builder's Atlas</a> · <a rel="noopener noreferrer" href="https://github.com/beingcrazyasalways/seo-geo-audit-toolkit" data-i18n="common.footerGithub" data-i18n="common.footerGithub">GitHub repository</a></p>
+    <p class="palette-dots" aria-label="Palette: Ink Black #0B0C0E, Bone #EDE9E1, Glacier Teal #6FB7A5 (dark) / #2E7D6B (light)" data-i18n-attr="aria-label:common.paletteAria"><span class="dot-swatch sw-bg" title="Ink Black #0B0C0E / Paper #FAF8F3" data-i18n-attr="title:common.swatchBg"></span><span class="dot-swatch sw-text" title="Bone #EDE9E1 / Ink #17181A" data-i18n-attr="title:common.swatchText"></span><span class="dot-swatch sw-accent" title="Glacier Teal dark #6FB7A5" data-i18n-attr="title:common.swatchAccent"></span><span class="dot-swatch sw-accent-text" title="Glacier Teal light #2E7D6B" data-i18n-attr="title:common.swatchAccentText"></span><span class="palette-note" data-i18n="common.paletteNote">Glacier Teal · Midnight / Daylight Atlas</span></p>
   </footer>
 
-  <script src="app.js?v=2"></script>
+  <script src="i18n.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

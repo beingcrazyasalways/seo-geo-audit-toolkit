@@ -5,9 +5,9 @@
   --accent:#6FB7A5;--accent-text:#6FB7A5;--accent-ink:#0E1714;
   --ok:#8FD0A8;--warn:#E9C46A;--bad:#E88A7A;--info:#9DB8D2;
   --shadow:0 18px 44px rgba(0,0,0,.38);--radius:14px;
-  --font:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --font-display:'Space Grotesk',system-ui,sans-serif;
-  --font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,monospace;
+  --font:'Space Grotesk',system-ui,-apple-system,'Segoe UI','Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif;
+  --font-display:'Space Grotesk',system-ui,'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,'Hiragino Kaku Gothic ProN','Noto Sans JP',monospace;
 }
 :root[data-theme="light"]{
   --bg:#FAF8F3;--panel:#FFFFFF;--raised:#F1EEE6;--line:#E2DED3;
@@ -247,3 +247,18 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* Language switcher (AtlasI18n) */
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--raised)}
+.lang-btn{min-height:44px;min-width:56px;flex:0 0 auto;text-align:center;padding:8px 12px;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:.82rem;cursor:pointer}
+.lang-btn:hover{color:var(--text)}
+.lang-btn[aria-pressed="true"]{background:var(--accent-text);color:var(--accent-ink)}
+.lang-btn[aria-pressed="true"]:hover{color:var(--accent-ink)}
+.atlas-strip-text{min-width:0;overflow-wrap:anywhere}
+/* Japanese layout safety */
+html[lang="ja"] body{line-height:1.7}
+html[lang="ja"] .eyebrow,html[lang="ja"] .ledger-stamp,html[lang="ja"] .score-card h4,html[lang="ja"] .stat dt{letter-spacing:.04em}
+html[lang="ja"] .hero h1,html[lang="ja"] .finding-title,html[lang="ja"] .verdict,html[lang="ja"] .panel-head h3{overflow-wrap:anywhere}
+html[lang="ja"] .btn,html[lang="ja"] .tab{white-space:normal}
+html[lang="ja"] .tab{white-space:normal;text-align:center}
+#results-body{min-height:120px}
