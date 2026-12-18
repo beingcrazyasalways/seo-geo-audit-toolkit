@@ -1,5 +1,12 @@
 # The Inspector's Ledger — SEO + GEO Audit Toolkit (Workshop No. 2)
 
+[![Live demo](https://img.shields.io/badge/Live%20demo-Open%20now-E9A13B?style=flat-square)](https://beingcrazyasalways.github.io/seo-geo-audit-toolkit/) [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE) ![Last commit](https://img.shields.io/github/last-commit/beingcrazyasalways/seo-geo-audit-toolkit?style=flat-square)
+
+**▶ Try it live:** https://beingcrazyasalways.github.io/seo-geo-audit-toolkit/ — no install, runs in your browser.
+
+![SEO + GEO Audit Toolkit screenshot](docs/screenshot.webp)
+
+
 **Part of [The Builder's Atlas](https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects)** — Suryansh Thakur's playable portfolio. Workshop No. 2 of 8.
 
 A free, in-browser audit tool that scores a web page for **classic SEO** *and* **GEO (generative engine optimisation)** — how ready the page is to be quoted and cited by AI answer engines like ChatGPT, Perplexity, Gemini and Google AI Overviews. In the Atlas it is **The Inspector's Ledger**: an audit lab report on hairline graph paper, with gauge score rings and checklist ticks.
@@ -144,3 +151,14 @@ seo-geo-audit-toolkit/
 ## Author
 
 Built by **Suryansh Thakur** — front-end developer and SEO practitioner extending into GEO / AI-search optimisation. A portfolio project demonstrating honest, client-side analysis: if a number appears in the UI, JavaScript computed it from your input. Part of [The Builder's Atlas](https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects).
+
+## Engineering notes
+
+- Readability uses a real Flesch Reading Ease implementation with its own syllable counter, returning null when there is too little text to score honestly.
+- SEO checks and GEO (AI-answer readiness) checks are separate check sets, each rolled into category scores and an overall verdict.
+- Pasted HTML is parsed in-browser with `DOMParser`; manual-input mode covers pages you cannot paste. Nothing leaves the device.
+- Every finding is a structured object (check, severity, evidence, fix), so the report renders from data rather than string templates.
+
+## Licence
+
+MIT — see [LICENSE](LICENSE). Built by [Suryansh Thakur](https://github.com/beingcrazyasalways) as part of [The Builder's Atlas](https://beingcrazyasalways.github.io/Suryansh-Portfolio/).
